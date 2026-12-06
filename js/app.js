@@ -48,7 +48,7 @@ function home(){
    '<svg class="path" viewBox="0 0 1600 1000" preserveAspectRatio="none"><path d="M1460 640 C1320 700 1200 630 1060 670 S 820 760 640 710 S 380 660 230 730" stroke="#fff" stroke-width="16" fill="none" stroke-dasharray="2 26" stroke-linecap="round" opacity=".95" vector-effect="non-scaling-stroke"/></svg>'+
    '<div class="title"><small>رحلة في كتاب</small><h1>دولة الكويت<br>المسيرة والكيان</h1><p>محطة بعد محطة.. تعرّفي على أرض وطنكِ وتاريخه</p></div>'+
    '<div class="stations">'+st+'</div>'+
-   '<div class="bubble">'+msg+'</div><img class="guide" src="'+asset('assets/img/guide.png')+'" alt="المرشدة"><div class="m-credit">إعداد: أ. بروج م. شعيب — مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></div></section>';
+   '<div class="bubble">'+msg+'</div><img class="guide" src="'+asset('assets/img/guide.png')+'" alt="المرشدة"><div class="m-credit">إعداد: أ. بروج م. شعيب · مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></div></section>';
 }
 
 /* ---------------- lessons list ---------------- */
@@ -301,7 +301,7 @@ function buildSheet(l,key){
     if(ts.length)h+='<h5>'+sec[si++]+': اكتب المصطلح الدال على كل عبارة مما يلي:</h5><ol>'+ts.map(function(t){return '<li>'+t.d+' ( '+(key?'<span class="ans">'+t.t+'</span>':'...................')+' )</li>'}).join('')+'</ol>';
     h+='<h5>'+sec[si++]+': ظلّل الخيار الصحيح من بين الخيارات التي تلي كل عبارة:</h5><ol>'+mcq.map(function(q){return '<li>'+q.q+'<div class="opts-p">'+q.o.map(function(o){return '<span'+(key&&o===q.a?' class="ans"':'')+'>'+o+'</span>'}).join('')+'</div></li>'}).join('')+'</ol>';
     h+='<h5>'+sec[si++]+': علّل لما يلي:</h5><ol><li>'+l.why[0]+'</li></ol><div class="lines"></div><div class="lines"></div>';
-    h+='<div class="ws-foot"><span>ثانوية سلوى - نظام المسارات</span><span>إعداد: أ. بروج م. شعيب</span><span>مديرة المدرسة: أ. شريفة الصقر</span><span class="credit-supervision" hidden></span></div></div>';
+    h+='<div class="ws-foot"><span>ثانوية سلوى - نظام المسارات</span><span>إعداد: أ. بروج م. شعيب · مديرة المدرسة: أ. شريفة الصقر</span><span class="credit-supervision" hidden></span></div></div>';
     return h}
   var a=one();
   return '<div class="a4">'+a+'<div class="cut">✂ قُصّي هنا</div>'+a+'</div>';
