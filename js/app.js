@@ -37,18 +37,18 @@ var POS=[{x:90,y:64},{x:68.75,y:66},{x:45,y:70},{x:27.5,y:67}];
 function home(){
   var nowU=0;for(var i=0;i<U.length;i++){if(unitPct(U[i].id)<100){nowU=U[i].id;break}}
   var st=U.map(function(u,i){
-    var p=unitPct(u.id),cls=p===100?'done':(u.id===nowU?'now':'lock'),sub=p===100?'مكتملة ✓':(u.id===nowU?('أنتِ هنا • <span class="num">'+p+'%</span>'):'المحطة القادمة');
+    var p=unitPct(u.id),cls=p===100?'done':(u.id===nowU?'now':'lock'),sub=p===100?'مكتملة ✓':(u.id===nowU?('أنت هنا • <span class="num">'+p+'%</span>'):'المحطة القادمة');
     return '<a class="st '+cls+'" href="#lessons/'+u.id+'" style="right:'+(100-POS[i].x)+'%;top:'+POS[i].y+'%">'+(cls==='now'?'<span class="flag"></span>':'')+'<div class="c">'+(i+1)+'</div><div class="n">'+u.name+'<small>'+sub+'</small></div></a>';
   }).join('');
   var next=null;for(var k=0;k<L.length;k++){if(!S.done[L[k].id]){next=L[k];break}}
   var anyDone=Object.keys(S.done).length>0;
-  var msg=!next?'أحسنتِ! أنهيتِ كل المحطات. راجعي <a href="#quizzes">الاختبارات</a> والألعاب.':
-    (anyDone?'هيا نكمل الرحلة! بانتظاركِ <a href="#lesson/'+next.id+'">'+next.n+'</a> وخريطة تفاعلية ولعبة مطابقة':'أهلًا بكِ في رحلتنا! ابدئي من <a href="#lesson/1-1">المحطة الأولى</a> وتعرّفي على وطنكِ');
+  var msg=!next?'أحسنت! أنهيت كل المحطات. راجع <a href="#quizzes">الاختبارات</a> والألعاب.':
+    (anyDone?'هيا نكمل الرحلة! بانتظاركِ <a href="#lesson/'+next.id+'">'+next.n+'</a> وخريطة تفاعلية ولعبة مطابقة':'أهلًا بك في رحلتنا! ابدأ من <a href="#lesson/1-1">المحطة الأولى</a> وتعرّفي على وطنكِ');
   $v.innerHTML='<section class="hero"><img class="scene" src="'+asset('assets/img/scene.jpg')+'" alt="أبراج الكويت والبحر والسفينة الشراعية">'+
    '<svg class="path" viewBox="0 0 1600 1000" preserveAspectRatio="none"><path d="M1460 640 C1320 700 1200 630 1060 670 S 820 760 640 710 S 380 660 230 730" stroke="#fff" stroke-width="16" fill="none" stroke-dasharray="2 26" stroke-linecap="round" opacity=".95" vector-effect="non-scaling-stroke"/></svg>'+
    '<div class="title"><small>رحلة في كتاب</small><h1>دولة الكويت<br>المسيرة والكيان</h1><p>محطة بعد محطة.. تعرّفي على أرض وطنكِ وتاريخه</p></div>'+
    '<div class="stations">'+st+'</div>'+
-   '<div class="bubble">'+msg+'</div><img class="guide" src="'+asset('assets/img/guide.png')+'" alt="المرشدة"><div class="m-credit">إعداد: أ. بروج م. شعيب</div></section>';
+   '<div class="bubble">'+msg+'</div><img class="guide" src="'+asset('assets/img/guide.png')+'" alt="المرشدة"><div class="m-credit">إعداد: أ. بروج م. شعيب — مديرة المدرسة: أ. شريفة الصقر<span class="credit-supervision" hidden></span></div></section>';
 }
 
 /* ---------------- lessons list ---------------- */
@@ -68,14 +68,14 @@ function lessons(focus){
 function lessonView(id,tab){
   var l=lesson(id);if(!l){location.hash='#lessons';return}
   var u=unit(l.unit);tab=tab||'learn';S.visit[id]=1;save();
-  var tabs=[['learn','الشرح'],['pages','صفحات الكتاب'],['terms','المصطلحات'],['test','اختبري نفسكِ'],['sheet','ورقة العمل']];
+  var tabs=[['learn','الشرح'],['pages','صفحات الكتاب'],['terms','المصطلحات'],['test','اختبر نفسك'],['sheet','ورقة العمل']];
   var html='<div style="--uc:'+u.color+'"><div class="lhero'+(tab==='learn'?'':' slim')+'"><img class="hero-img" alt="" src="'+asset('assets/img/lessons/l'+l.id+'.jpg')+'"><div class="hero-txt"><div class="lh-n">'+u.name+' • '+l.n+'</div><h2>'+l.title+'</h2><span class="pg">صفحات الكتاب: من '+l.pages[0]+' إلى '+l.pages[1]+'</span>'+(tab==='learn'?'<div class="hero-learn"><b>سنتعلم في هذا الدرس</b><ul>'+l.learn.map(function(x,i){return '<li><img alt="" src="'+asset('assets/img/'+LICON[i%LICON.length]+'.png')+'"><span>'+x+'</span></li>'}).join('')+'</ul></div>':'')+'</div></div>';
   html+='<div class="tabs">'+tabs.map(function(t){return '<button data-t="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div><div id="lt"></div>';
   var idx=L.indexOf(l),prev=L[idx-1],next=L[idx+1];
   html+='<div class="lesson-foot"><button class="btn teal" id="doneBtn">'+(S.done[id]?'✓ أنهيتُ هذا الدرس':'أنهيتُ هذا الدرس')+'</button>'+(prev?'<a class="btn ghost" href="#lesson/'+prev.id+'">→ الدرس السابق</a>':'')+(next?'<a class="btn ghost" href="#lesson/'+next.id+'">الدرس التالي ←</a>':'')+'</div></div>';
   $v.innerHTML=html;
   [].forEach.call($v.querySelectorAll('.tabs button'),function(b){b.onclick=function(){location.hash='#lesson/'+id+'/'+b.getAttribute('data-t')}});
-  document.getElementById('doneBtn').onclick=function(){S.done[id]=!S.done[id];save();this.textContent=S.done[id]?'✓ أنهيتُ هذا الدرس':'أنهيتُ هذا الدرس';toast(S.done[id]?'رائع! أُضيف الدرس إلى تقدّمكِ':'أُلغي التحديد')};
+  document.getElementById('doneBtn').onclick=function(){S.done[id]=!S.done[id];save();this.textContent=S.done[id]?'✓ أنهيتُ هذا الدرس':'أنهيتُ هذا الدرس';toast(S.done[id]?'رائع! أُضيف الدرس إلى تقدّمك':'أُلغي التحديد')};
   var box=document.getElementById('lt');
   if(tab==='learn'){
     var figs=FIGS[l.id]||[],fi=0,acc=['var(--uc)','#e9a23b','#2a9d8f','#e76f51','#1f6f8b'];
@@ -86,14 +86,14 @@ function lessonView(id,tab){
     if(l.witness){wimg=rest.length?rest.pop():null;
       h+='<section class="witness2"><div class="w-media">'+(wimg?figHtml(wimg):'<img alt="" src="'+asset('assets/img/lessons/l'+l.id+'.jpg')+'">')+'</div><div class="w-body"><div class="w-tag">شاهد من دولة الكويت</div><div class="q">'+l.witness.q+'</div><p>'+numify(l.witness.t)+'</p><div class="les"><b>ماذا نتعلم من هذا الشاهد؟</b> '+l.witness.lesson+'</div></div></section>';}
     if(rest.length)h+='<section class="figrow"><h3>من صور الكتاب</h3><div class="figs">'+rest.map(figHtml).join('')+'</div></section>';
-    if(l.order)h+='<div class="card" style="margin-top:1rem"><h4 style="font-size:1.2rem;color:var(--uc);margin-bottom:.6rem">* الممارسات: '+l.order.h+' (اضغطي العناصر بالترتيب الصحيح)</h4><div class="order-list" id="ord"></div><div style="margin-top:.6rem"><button class="btn ghost" id="ordReset">إعادة</button></div></div>';
+    if(l.order)h+='<div class="card" style="margin-top:1rem"><h4 style="font-size:1.2rem;color:var(--uc);margin-bottom:.6rem">* الممارسات: '+l.order.h+' (اضغط العناصر بالترتيب الصحيح)</h4><div class="order-list" id="ord"></div><div style="margin-top:.6rem"><button class="btn ghost" id="ordReset">إعادة</button></div></div>';
     box.innerHTML=h;
     if(l.order)orderAct(l.order);
   }else if(tab==='pages'){
     box.innerHTML='<div class="viewer" id="vw"></div>';viewer(document.getElementById('vw'),l.pages[0],l.pages[0],l.pages[1]);
   }else if(tab==='terms'){
     var ts=l.terms||[];
-    box.innerHTML=ts.length?'<div class="grid g2">'+ts.map(function(t){return '<div class="card term"><b>'+t.t+'</b><p>'+t.d+'</p></div>'}).join('')+'</div>':'<div class="card"><p style="font-size:1.2rem">لا توجد مفاهيم مؤطرة في نص هذا الدرس؛ راجعي <a href="#terms" style="color:var(--rust)">قائمة المصطلحات</a> كاملة.</p></div>';
+    box.innerHTML=ts.length?'<div class="grid g2">'+ts.map(function(t){return '<div class="card term"><b>'+t.t+'</b><p>'+t.d+'</p></div>'}).join('')+'</div>':'<div class="card"><p style="font-size:1.2rem">لا توجد مفاهيم مؤطرة في نص هذا الدرس؛ راجع <a href="#terms" style="color:var(--rust)">قائمة المصطلحات</a> كاملة.</p></div>';
   }else if(tab==='test'){
     box.innerHTML='<div id="qz"></div>';runQuiz(document.getElementById('qz'),l.quiz,'L'+id,l.title);
   }else if(tab==='sheet'){
@@ -109,7 +109,7 @@ function orderAct(o){
   var el=document.getElementById('ord'),pick=[],items=shuffle(o.items);
   function draw(){el.innerHTML=items.map(function(t,i){var k=pick.indexOf(t);return '<div class="order-item'+(k>-1?' set':'')+'" data-i="'+i+'"><b>'+(k>-1?k+1:'')+'</b>'+t+'</div>'}).join('');
     [].forEach.call(el.children,function(c){c.onclick=function(){var t=items[+c.getAttribute('data-i')];if(pick.indexOf(t)>-1)return;pick.push(t);draw();if(pick.length===items.length)check()}})}
-  function check(){var ok=true;[].forEach.call(el.children,function(c){var t=items[+c.getAttribute('data-i')],good=pick.indexOf(t)===o.items.indexOf(t);c.classList.add(good?'good':'bad');if(!good)ok=false});toast(ok?'ترتيب صحيح! أحسنتِ':'راجعي الترتيب وحاولي مرة أخرى')}
+  function check(){var ok=true;[].forEach.call(el.children,function(c){var t=items[+c.getAttribute('data-i')],good=pick.indexOf(t)===o.items.indexOf(t);c.classList.add(good?'good':'bad');if(!good)ok=false});toast(ok?'ترتيب صحيح! أحسنت':'راجع الترتيب وحاولي مرة أخرى')}
   document.getElementById('ordReset').onclick=function(){pick=[];items=shuffle(o.items);draw()};draw();
 }
 
@@ -117,11 +117,11 @@ function orderAct(o){
 function viewer(el,p,min,max){
   min=min||BOOK.firstPage;max=max||BOOK.lastPage;
   function draw(){
-    el.innerHTML='<div class="bar"><button class="btn ghost" id="vp">→ السابقة</button><span class="pnum">صفحة <span class="num">'+p+'</span></span><button class="btn ghost" id="vn">التالية ←</button>'+(min===BOOK.firstPage&&max===BOOK.lastPage?'<input id="vj" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" value="'+p+'"><button class="btn teal" id="vg">اذهبي</button>':'<a class="chip" href="#book/'+p+'">افتحي في عارض الكتاب</a>')+'</div><img class="pageimg" src="'+pageSrc(p)+'" alt="صفحة '+p+' من الكتاب">';
+    el.innerHTML='<div class="bar"><button class="btn ghost" id="vp">→ السابقة</button><span class="pnum">صفحة <span class="num">'+p+'</span></span><button class="btn ghost" id="vn">التالية ←</button>'+(min===BOOK.firstPage&&max===BOOK.lastPage?'<input id="vj" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" value="'+p+'"><button class="btn teal" id="vg">اذهب</button>':'<a class="chip" href="#book/'+p+'">افتح في عارض الكتاب</a>')+'</div><img class="pageimg" src="'+pageSrc(p)+'" alt="صفحة '+p+' من الكتاب">';
     el.querySelector('#vp').onclick=function(){if(p>min){p--;draw()}};
     el.querySelector('#vn').onclick=function(){if(p<max){p++;draw()}};
     el.querySelector('.pageimg').onclick=function(){el.classList.toggle('zoom')};
-    var g=el.querySelector('#vg');if(g)g.onclick=function(){var n=parseInt(el.querySelector('#vj').value,10);if(n>=min&&n<=max){p=n;draw()}else toast('اكتبي رقم صفحة بين '+min+' و '+max)};
+    var g=el.querySelector('#vg');if(g)g.onclick=function(){var n=parseInt(el.querySelector('#vj').value,10);if(n>=min&&n<=max){p=n;draw()}else toast('اكتب رقم صفحة بين '+min+' و '+max)};
   }
   draw();
   el.tabIndex=0;el.onkeydown=function(e){if(e.key==='ArrowLeft'&&p<max){p++;draw()}if(e.key==='ArrowRight'&&p>min){p--;draw()}};
@@ -139,7 +139,7 @@ function runQuiz(el,items,key,title){
   function draw(){
     if(i>=qs.length){
       var best=S.quiz[key];if(!best||score>best.s){S.quiz[key]={s:score,t:qs.length}}save();
-      el.innerHTML='<div class="card score"><div>'+esc(title)+'</div><div class="big num">'+score+' / '+qs.length+'</div><p style="font-size:1.2rem">'+(score===qs.length?'ممتاز! إجابات كلها صحيحة':score>=qs.length/2?'أحسنتِ! راجعي الأخطاء وحاولي مرة أخرى':'لا بأس، راجعي الدرس ثم أعيدي المحاولة')+'</p><p class="muted">أفضل نتيجة: <span class="num">'+S.quiz[key].s+' / '+S.quiz[key].t+'</span></p><div style="margin-top:1rem"><button class="btn" id="again">إعادة المحاولة</button></div></div>';
+      el.innerHTML='<div class="card score"><div>'+esc(title)+'</div><div class="big num">'+score+' / '+qs.length+'</div><p style="font-size:1.2rem">'+(score===qs.length?'ممتاز! إجابات كلها صحيحة':score>=qs.length/2?'أحسنت! راجع الأخطاء وحاولي مرة أخرى':'لا بأس، راجع الدرس ثم أعد المحاولة')+'</p><p class="muted">أفضل نتيجة: <span class="num">'+S.quiz[key].s+' / '+S.quiz[key].t+'</span></p><div style="margin-top:1rem"><button class="btn" id="again">إعادة المحاولة</button></div></div>';
       el.querySelector('#again').onclick=function(){runQuiz(el,items,key,title)};return}
     var q=qs[i];
     el.innerHTML='<div class="quiz card"><div class="q-top"><span>السؤال <span class="num">'+(i+1)+' / '+qs.length+'</span></span><span>الدرجة: <span class="num">'+score+'</span></span></div><div class="q-text">'+esc(q.q)+'</div><div class="opts">'+q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'}).join('')+'</div></div>';
@@ -180,12 +180,12 @@ function terms(){
 
 /* ---------------- games ---------------- */
 function games(){
-  $v.innerHTML='<div class="page-h"><h2>الألعاب</h2><span class="sub">تعلّمي وأنتِ تلعبين</span></div><div class="grid g3 game-tiles">'+
+  $v.innerHTML='<div class="page-h"><h2>الألعاب</h2><span class="sub">تعلّم وأنت تلعب</span></div><div class="grid g3 game-tiles">'+
   '<a class="card" href="#game/match"><img src="'+asset('assets/img/cards.png')+'" alt=""><h3>لعبة المطابقة</h3><p class="muted">صِلي كل مصطلح بتعريفه من الكتاب</p></a>'+
-  '<a class="card" href="#game/memory"><img src="'+asset('assets/img/puzzle.png')+'" alt=""><h3>لعبة الذاكرة</h3><p class="muted">اقلبي البطاقات وجدي الأزواج</p></a>'+
-  '<a class="card" href="#game/sort"><img src="'+asset('assets/img/book.png')+'" alt=""><h3>لعبة التصنيف</h3><p class="muted">صنّفي كل عنصر في مجموعته</p></a>'+
-  '<a class="card" href="#maps/drag"><img src="'+asset('assets/img/map.png')+'" alt=""><h3>ضعي على الخريطة</h3><p class="muted">اسحبي الأسماء إلى مواقعها</p></a>'+
-  '<a class="card" href="#maps/find"><img src="'+asset('assets/img/map.png')+'" alt=""><h3>أين يقع؟</h3><p class="muted">اضغطي الموقع الصحيح على الخريطة</p></a>'+
+  '<a class="card" href="#game/memory"><img src="'+asset('assets/img/puzzle.png')+'" alt=""><h3>لعبة الذاكرة</h3><p class="muted">اقلب البطاقات وجدي الأزواج</p></a>'+
+  '<a class="card" href="#game/sort"><img src="'+asset('assets/img/book.png')+'" alt=""><h3>لعبة التصنيف</h3><p class="muted">صنّف كل عنصر في مجموعته</p></a>'+
+  '<a class="card" href="#maps/drag"><img src="'+asset('assets/img/map.png')+'" alt=""><h3>ضع على الخريطة</h3><p class="muted">اسحب الأسماء إلى مواقعها</p></a>'+
+  '<a class="card" href="#maps/find"><img src="'+asset('assets/img/map.png')+'" alt=""><h3>أين يقع؟</h3><p class="muted">اضغط الموقع الصحيح على الخريطة</p></a>'+
   '<a class="card" href="#quizzes"><img src="'+asset('assets/img/quiz.png')+'" alt=""><h3>اختبار سريع</h3><p class="muted">أسئلة لكل درس ووحدة</p></a></div>';
 }
 function gameRun(kind,arg){
@@ -200,11 +200,11 @@ function matchGame(u){
   var pool=ALL_TERMS.filter(function(t){return u==='all'||String(t.unit)===String(u)});if(pool.length<4)pool=ALL_TERMS;
   var pick=shuffle(pool).slice(0,5),left=shuffle(pick),right=shuffle(pick),sel=null,ok=0,tries=0;
   var chips='<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem"><a class="chip'+(u==='all'?' on':'')+'" href="#game/match/all">كل الوحدات</a>'+U.map(function(x){return '<a class="chip'+(String(u)===String(x.id)?' on':'')+'" href="#game/match/'+x.id+'">'+x.name+'</a>'}).join('')+'</div>';
-  $v.innerHTML='<div class="page-h"><h2>لعبة المطابقة</h2><span class="sub">اختاري المصطلح ثم تعريفه</span><a class="chip" href="#games">كل الألعاب</a></div>'+chips+'<div class="match"><div class="col" id="ml">'+left.map(function(t,i){return '<button class="mitem" data-i="'+i+'">'+t.t+'</button>'}).join('')+'</div><div class="col" id="mr">'+right.map(function(t,i){return '<button class="mitem" data-i="'+i+'">'+t.d+'</button>'}).join('')+'</div></div><div style="margin-top:1rem"><button class="btn ghost" id="mre">جولة جديدة</button></div>';
+  $v.innerHTML='<div class="page-h"><h2>لعبة المطابقة</h2><span class="sub">اختر المصطلح ثم تعريفه</span><a class="chip" href="#games">كل الألعاب</a></div>'+chips+'<div class="match"><div class="col" id="ml">'+left.map(function(t,i){return '<button class="mitem" data-i="'+i+'">'+t.t+'</button>'}).join('')+'</div><div class="col" id="mr">'+right.map(function(t,i){return '<button class="mitem" data-i="'+i+'">'+t.d+'</button>'}).join('')+'</div></div><div style="margin-top:1rem"><button class="btn ghost" id="mre">جولة جديدة</button></div>';
   document.getElementById('mre').onclick=function(){matchGame(u)};
   [].forEach.call($v.querySelectorAll('#ml .mitem'),function(b){b.onclick=function(){if(b.classList.contains('done'))return;[].forEach.call($v.querySelectorAll('#ml .mitem'),function(x){x.classList.remove('sel')});b.classList.add('sel');sel=left[+b.getAttribute('data-i')];sel._b=b}});
   [].forEach.call($v.querySelectorAll('#mr .mitem'),function(b){b.onclick=function(){if(!sel||b.classList.contains('done'))return;var t=right[+b.getAttribute('data-i')];tries++;
-    if(t===sel){b.classList.add('done');sel._b.classList.remove('sel');sel._b.classList.add('done');sel=null;ok++;if(ok===pick.length){S.games.match=(S.games.match||0)+1;save();toast('أحسنتِ! أنهيتِ المطابقة في '+tries+' محاولات')}}
+    if(t===sel){b.classList.add('done');sel._b.classList.remove('sel');sel._b.classList.add('done');sel=null;ok++;if(ok===pick.length){S.games.match=(S.games.match||0)+1;save();toast('أحسنت! أنهيت المطابقة في '+tries+' محاولات')}}
     else{b.classList.add('shake');setTimeout(function(){b.classList.remove('shake')},400)}}});
 }
 function memoryGame(si){
@@ -214,16 +214,16 @@ function memoryGame(si){
   var open=[],lock=false,found=0,tries=0;
   [].forEach.call($v.querySelectorAll('.mcard'),function(b){b.onclick=function(){if(lock||b.classList.contains('flip'))return;b.classList.add('flip');open.push(b);
     if(open.length===2){tries++;document.getElementById('mt').textContent=tries;var a=cards[+open[0].getAttribute('data-i')],c=cards[+open[1].getAttribute('data-i')];
-      if(a.k===c.k){open.forEach(function(x){x.classList.add('ok')});open=[];found++;if(found===set.pairs.length){S.games.memory=(S.games.memory||0)+1;save();toast('رائع! وجدتِ كل الأزواج')}}
+      if(a.k===c.k){open.forEach(function(x){x.classList.add('ok')});open=[];found++;if(found===set.pairs.length){S.games.memory=(S.games.memory||0)+1;save();toast('رائع! وجدت كل الأزواج')}}
       else{lock=true;setTimeout(function(){open.forEach(function(x){x.classList.remove('flip')});open=[];lock=false},1000)}}}});
 }
 function sortGame(si){
   si=+(si||0);var set=SORT_SETS[si]||SORT_SETS[0],items=shuffle(set.items),sel=null,left=items.length;
-  $v.innerHTML='<div class="page-h"><h2>لعبة التصنيف</h2><span class="sub">'+set.name+': اضغطي العنصر ثم المجموعة المناسبة (أو اسحبيه)</span><a class="chip" href="#games">كل الألعاب</a></div>'+setChips(si,SORT_SETS.map(function(s){return s.name}),'#game/sort/')+
+  $v.innerHTML='<div class="page-h"><h2>لعبة التصنيف</h2><span class="sub">'+set.name+': اضغط العنصر ثم المجموعة المناسبة (أو اسحبه)</span><a class="chip" href="#games">كل الألعاب</a></div>'+setChips(si,SORT_SETS.map(function(s){return s.name}),'#game/sort/')+
    '<div class="sort-pool" id="sp">'+items.map(function(it,i){return '<span class="sitem" data-i="'+i+'">'+it[0]+'</span>'}).join('')+'</div><div class="bins" style="grid-template-columns:repeat('+set.bins.length+',1fr)">'+shuffle(set.bins).map(function(b){return '<div class="bin" data-b="'+esc(b)+'"><h4>'+b+'</h4></div>'}).join('')+'</div>';
   function place(el,bin){var it=items[+el.getAttribute('data-i')];
-    if(it[1]===bin.getAttribute('data-b')){el.classList.remove('sel');el.classList.add('good');bin.appendChild(el);el.style.cursor='default';el.onpointerdown=null;left--;if(!left){S.games.sort=(S.games.sort||0)+1;save();toast('ممتاز! صنّفتِ كل العناصر')}}
-    else{el.classList.add('shake');setTimeout(function(){el.classList.remove('shake')},400);toast('ليست المجموعة الصحيحة، حاولي مرة أخرى')}sel=null}
+    if(it[1]===bin.getAttribute('data-b')){el.classList.remove('sel');el.classList.add('good');bin.appendChild(el);el.style.cursor='default';el.onpointerdown=null;left--;if(!left){S.games.sort=(S.games.sort||0)+1;save();toast('ممتاز! صنّفت كل العناصر')}}
+    else{el.classList.add('shake');setTimeout(function(){el.classList.remove('shake')},400);toast('ليست المجموعة الصحيحة، حاول مرة أخرى')}sel=null}
   [].forEach.call($v.querySelectorAll('.bin'),function(b){b.onclick=function(){if(sel)place(sel,b)}});
   [].forEach.call($v.querySelectorAll('.sitem'),function(el){
     el.onpointerdown=function(e){if(el.classList.contains('good'))return;e.preventDefault();[].forEach.call($v.querySelectorAll('.sitem'),function(x){x.classList.remove('sel')});el.classList.add('sel');sel=el;
@@ -239,7 +239,7 @@ function sortGame(si){
 /* ---------------- maps ---------------- */
 function maps(mode){
   mode=mode||'explore';var F=MAP_FEATURES,T=MAP_TYPES,types=Object.keys(T),on={};types.forEach(function(t){on[t]=1});
-  var modes=[['explore','استكشفي الخريطة'],['find','أين يقع؟'],['drag','اسحبي وضعي']];
+  var modes=[['explore','استكشف الخريطة'],['find','أين يقع؟'],['drag','اسحب وضع']];
   $v.innerHTML='<div class="page-h"><h2>محاكاة الخريطة</h2><span class="sub">خريطة دولة الكويت من الكتاب: شكل (16)، والمواقع من شكل (19) وشكل (12)</span></div><div class="tabs">'+modes.map(function(m){return '<button class="'+(m[0]===mode?'on':'')+'" data-m="'+m[0]+'">'+m[1]+'</button>'}).join('')+'</div><div class="map-wrap"><div class="map-box" id="mb"><img src="'+asset('assets/img/kuwait_map.jpg')+'" alt="خريطة دولة الكويت"></div><div class="map-side" id="ms"></div></div>';
   [].forEach.call($v.querySelectorAll('[data-m]'),function(b){b.onclick=function(){location.hash='#maps/'+b.getAttribute('data-m')}});
   var mb=document.getElementById('mb'),ms=document.getElementById('ms');
@@ -248,7 +248,7 @@ function maps(mode){
   if(mode==='explore'){
     function draw(){[].forEach.call(mb.querySelectorAll('.dot,.dlabel'),function(x){x.remove()});F.forEach(function(f){if(!on[f.type])return;var d=dot(f,document.getElementById('lbl')&&document.getElementById('lbl').checked);d.onclick=function(){[].forEach.call(mb.querySelectorAll('.dot'),function(x){x.classList.remove('big')});d.classList.add('big');
       var les=f.type==='منافذ حدودية'?'3-4':'4-2';document.getElementById('inf').innerHTML='<h4>'+f.name+'</h4><p class="chip" style="cursor:default;margin:.3rem 0"><i style="width:.8rem;height:.8rem;border-radius:50%;display:inline-block;background:'+T[f.type]+'"></i>'+f.type+'</p><p>'+f.info+'</p><a class="muted" href="#lesson/'+les+'">من '+lesson(les).n+' - '+unit(lesson(les).unit).name+'</a>'}})}
-    ms.innerHTML='<div class="card info" id="inf"><h4>اضغطي أي نقطة</h4><p>لتظهر لكِ معلومات الموقع من الكتاب.</p></div><div class="card"><label style="font-size:1rem;display:flex;gap:.4rem;align-items:center;margin-bottom:.6rem"><input type="checkbox" id="lbl"> إظهار الأسماء</label><div class="legend">'+types.map(function(t){return '<span class="chip on" data-ty="'+t+'"><i style="background:'+T[t]+'"></i>'+t+'</span>'}).join('')+'</div></div>';
+    ms.innerHTML='<div class="card info" id="inf"><h4>اضغط أي نقطة</h4><p>لتظهر لك معلومات الموقع من الكتاب.</p></div><div class="card"><label style="font-size:1rem;display:flex;gap:.4rem;align-items:center;margin-bottom:.6rem"><input type="checkbox" id="lbl"> إظهار الأسماء</label><div class="legend">'+types.map(function(t){return '<span class="chip on" data-ty="'+t+'"><i style="background:'+T[t]+'"></i>'+t+'</span>'}).join('')+'</div></div>';
     document.getElementById('lbl').onchange=draw;
     [].forEach.call(ms.querySelectorAll('[data-ty]'),function(c){c.onclick=function(){var t=c.getAttribute('data-ty');on[t]=!on[t];c.classList.toggle('on',!!on[t]);draw()}});
     draw();
@@ -258,19 +258,19 @@ function maps(mode){
       miss=0;ms.innerHTML='<div class="card"><p class="muted">السؤال <span class="num">'+(k+1)+' / '+round.length+'</span> • الدرجة <span class="num">'+sc+'</span></p><p class="prompt">أين يقع: <b>'+round[k].name+'</b>؟</p><p class="muted">'+round[k].type+'</p></div>'}
     [].forEach.call(mb.querySelectorAll('.dot'),function(d){d.onclick=function(){if(k>=round.length)return;var f=F[+d.getAttribute('data-id')];
       if(f===round[k]){if(!miss)sc++;d.classList.add('found');d.style.background=T[f.type];var s=document.createElement('div');s.className='dlabel';s.style.right=(100-f.x)+'%';s.style.top=f.y+'%';s.textContent=f.name;mb.appendChild(s);toast('صحيح!');k++;ask()}
-      else{miss++;toast('هذا '+f.name+'، حاولي مرة أخرى');if(miss>=2){var c=mb.querySelector('.dot[data-id="'+round[k].id+'"]');c.classList.add('big');setTimeout(function(){c.classList.remove('big')},1200)}}}});
+      else{miss++;toast('هذا '+f.name+'، حاول مرة أخرى');if(miss>=2){var c=mb.querySelector('.dot[data-id="'+round[k].id+'"]');c.classList.add('big');setTimeout(function(){c.classList.remove('big')},1200)}}}});
     ask();
   }else{
     var set=shuffle(F).slice(0,6),placed=0;set.forEach(function(f){dot(f).style.background='#13464f'});
-    ms.innerHTML='<div class="card"><p class="prompt" style="margin-bottom:.6rem">اسحبي كل اسم إلى نقطته على الخريطة</p><div class="drag-chips" id="dc">'+shuffle(set).map(function(f){return '<span class="dchip" data-id="'+f.id+'">'+f.name+'</span>'}).join('')+'</div><p class="muted" style="margin-top:.6rem">تم: <span class="num" id="pc">0 / '+set.length+'</span></p><button class="btn ghost" style="margin-top:.6rem" id="nr">جولة جديدة</button></div>';
+    ms.innerHTML='<div class="card"><p class="prompt" style="margin-bottom:.6rem">اسحب كل اسم إلى نقطته على الخريطة</p><div class="drag-chips" id="dc">'+shuffle(set).map(function(f){return '<span class="dchip" data-id="'+f.id+'">'+f.name+'</span>'}).join('')+'</div><p class="muted" style="margin-top:.6rem">تم: <span class="num" id="pc">0 / '+set.length+'</span></p><button class="btn ghost" style="margin-top:.6rem" id="nr">جولة جديدة</button></div>';
     document.getElementById('nr').onclick=function(){maps('drag')};
     [].forEach.call(ms.querySelectorAll('.dchip'),function(ch){ch.onpointerdown=function(e){if(ch.classList.contains('placed'))return;e.preventDefault();var g=ch.cloneNode(true);g.classList.add('ghost');document.body.appendChild(g);g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';
       function mv(ev){g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px'}
       function up(ev){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);g.remove();
         var r=mb.getBoundingClientRect(),f=F[+ch.getAttribute('data-id')],px=r.left+(100-(100-f.x))/100*r.width,py=r.top+f.y/100*r.height,dist=Math.hypot(ev.clientX-px,ev.clientY-py);
         if(dist<Math.max(28,r.width*.045)){ch.classList.add('placed');var dd=mb.querySelector('.dot[data-id="'+f.id+'"]');dd.style.background=T[f.type];dd.classList.add('found');var s=document.createElement('div');s.className='dlabel';s.style.right=(100-f.x)+'%';s.style.top=f.y+'%';s.textContent=f.name;mb.appendChild(s);placed++;document.getElementById('pc').textContent=placed+' / '+set.length;
-          if(placed===set.length){S.map.drag=(S.map.drag||0)+1;save();toast('أحسنتِ! وضعتِ كل الأسماء في أماكنها')}}
-        else if(ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom)toast('ليس هذا موقع '+f.name+'، حاولي مرة أخرى')}
+          if(placed===set.length){S.map.drag=(S.map.drag||0)+1;save();toast('أحسنت! وضعت كل الأسماء في أماكنها')}}
+        else if(ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom)toast('ليس هذا موقع '+f.name+'، حاول مرة أخرى')}
       document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up)}});
   }
 }
@@ -278,7 +278,7 @@ function maps(mode){
 /* ---------------- progress ---------------- */
 function progress(){
   var tot=L.length,d=L.filter(function(l){return S.done[l.id]}).length;
-  var h='<div class="page-h"><h2>تقدّمي</h2><span class="sub">يُحفظ تقدّمكِ على هذا الجهاز وهذا المتصفح فقط</span></div><div class="card" style="margin-bottom:1rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap"><div style="font-size:1.3rem">الدروس المنجزة: <span class="num">'+d+' / '+tot+'</span></div><div class="pbar" style="flex:1;min-width:10rem"><i style="width:'+Math.round(d/tot*100)+'%"></i></div><div>ألعاب: <span class="num">'+((S.games.match||0)+(S.games.memory||0)+(S.games.sort||0)+(S.map.drag||0))+'</span></div><div>أفضل «أين يقع؟»: <span class="num">'+(S.map.find==null?'-':S.map.find+' / 8')+'</span></div></div><div class="grid g2">';
+  var h='<div class="page-h"><h2>تقدّمي</h2><span class="sub">يُحفظ تقدّمك على هذا الجهاز وهذا المتصفح فقط</span></div><div class="card" style="margin-bottom:1rem;display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap"><div style="font-size:1.3rem">الدروس المنجزة: <span class="num">'+d+' / '+tot+'</span></div><div class="pbar" style="flex:1;min-width:10rem"><i style="width:'+Math.round(d/tot*100)+'%"></i></div><div>ألعاب: <span class="num">'+((S.games.match||0)+(S.games.memory||0)+(S.games.sort||0)+(S.map.drag||0))+'</span></div><div>أفضل «أين يقع؟»: <span class="num">'+(S.map.find==null?'-':S.map.find+' / 8')+'</span></div></div><div class="grid g2">';
   U.forEach(function(u){h+='<div class="card prog-unit" style="--uc:'+u.color+'"><h3>'+u.name+' • <span class="num">'+unitPct(u.id)+'%</span></h3>';
     lessonsOf(u.id).forEach(function(l){var q=S.quiz['L'+l.id];h+='<div class="prog-row"><a href="#lesson/'+l.id+'">'+(S.done[l.id]?'✅ ':'⬜ ')+l.n+'</a><span class="muted">اختبار: <span class="num">'+(q?q.s+' / '+q.t:'-')+'</span></span></div>'});
     var uq=S.quiz['U'+u.id];h+='<div class="prog-row"><b>اختبار الوحدة</b><span class="num">'+(uq?uq.s+' / '+uq.t:'-')+'</span></div></div>'});
@@ -301,7 +301,7 @@ function buildSheet(l,key){
     if(ts.length)h+='<h5>'+sec[si++]+': اكتب المصطلح الدال على كل عبارة مما يلي:</h5><ol>'+ts.map(function(t){return '<li>'+t.d+' ( '+(key?'<span class="ans">'+t.t+'</span>':'...................')+' )</li>'}).join('')+'</ol>';
     h+='<h5>'+sec[si++]+': ظلّل الخيار الصحيح من بين الخيارات التي تلي كل عبارة:</h5><ol>'+mcq.map(function(q){return '<li>'+q.q+'<div class="opts-p">'+q.o.map(function(o){return '<span'+(key&&o===q.a?' class="ans"':'')+'>'+o+'</span>'}).join('')+'</div></li>'}).join('')+'</ol>';
     h+='<h5>'+sec[si++]+': علّل لما يلي:</h5><ol><li>'+l.why[0]+'</li></ol><div class="lines"></div><div class="lines"></div>';
-    h+='<div class="ws-foot"><span>ثانوية سلوى - نظام المسارات</span><span>إعداد: أ. بروج م. شعيب</span></div></div>';
+    h+='<div class="ws-foot"><span>ثانوية سلوى - نظام المسارات</span><span>إعداد: أ. بروج م. شعيب</span><span>مديرة المدرسة: أ. شريفة الصقر</span><span class="credit-supervision" hidden></span></div></div>';
     return h}
   var a=one();
   return '<div class="a4">'+a+'<div class="cut">✂ قُصّي هنا</div>'+a+'</div>';
@@ -309,7 +309,7 @@ function buildSheet(l,key){
 function sheet(id,mode){
   var l=lesson(id)||L[0],key=mode==='key';
   var html=buildSheet(l,key);
-  $v.innerHTML='<div class="page-h"><h2>ورقة العمل</h2><span class="sub">'+l.n+': '+l.title+'</span></div><div class="sheet-tools"><button class="btn" id="pr">🖨 اطبعي (نسختان في ورقة A4)</button><button class="btn ghost" id="nw">أسئلة بترتيب جديد</button><a class="chip'+(key?' on':'')+'" href="#sheet/'+l.id+(key?'':'/key')+'">'+(key?'إخفاء الإجابات':'نسخة المعلمة مع الإجابات')+'</a><select id="sl" class="search" style="min-width:12rem">'+L.map(function(x){return '<option value="'+x.id+'"'+(x===l?' selected':'')+'>'+unit(x.unit).name+' • '+x.n+'</option>'}).join('')+'</select><a class="chip" href="#lesson/'+l.id+'">العودة للدرس</a></div><div id="pv">'+html+'</div>';
+  $v.innerHTML='<div class="page-h"><h2>ورقة العمل</h2><span class="sub">'+l.n+': '+l.title+'</span></div><div class="sheet-tools"><button class="btn" id="pr">🖨 اطبع (نسختان في ورقة A4)</button><button class="btn ghost" id="nw">أسئلة بترتيب جديد</button><a class="chip'+(key?' on':'')+'" href="#sheet/'+l.id+(key?'':'/key')+'">'+(key?'إخفاء الإجابات':'نسخة المعلمة مع الإجابات')+'</a><select id="sl" class="search" style="min-width:12rem">'+L.map(function(x){return '<option value="'+x.id+'"'+(x===l?' selected':'')+'>'+unit(x.unit).name+' • '+x.n+'</option>'}).join('')+'</select><a class="chip" href="#lesson/'+l.id+'">العودة للدرس</a></div><div id="pv">'+html+'</div>';
   document.getElementById('pr').onclick=function(){document.getElementById('printArea').innerHTML=document.getElementById('pv').innerHTML;setTimeout(function(){window.print()},150)};
   document.getElementById('nw').onclick=function(){sheet(id,mode)};
   document.getElementById('sl').onchange=function(){location.hash='#sheet/'+this.value+(key?'/key':'')};
